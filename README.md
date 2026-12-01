@@ -1,29 +1,34 @@
 # 🎓 Student Dropout Prediction Using Machine Learning
 
-An end-to-end machine learning project that predicts whether a higher education student is likely to graduate or drop out using demographic, academic, and socioeconomic information available at the time of admission.
+An end-to-end machine learning project that predicts whether a higher education student is likely to graduate or drop out using demographic, academic, and socioeconomic information.
 
-This project demonstrates a complete machine learning workflow, including data preprocessing, exploratory data analysis, statistical analysis, feature selection, model development, experiment tracking, evaluation, and deployment using Streamlit and Docker.
+The project demonstrates a complete machine learning workflow, including data preprocessing, exploratory data analysis (EDA), statistical analysis, feature selection, model development, experiment tracking, evaluation, and deployment using Streamlit and Docker.
+
+<p align="center">
+  <a href="https://mubhin77-student-dropout-prediction-app-cmppbg.streamlit.app/">
+    <strong>🚀 View Live Application</strong>
+  </a>
+</p>
 
 ---
 
 ## 1. Project Overview
 
-Student dropout is a major challenge for higher education institutions. Identifying students who may be at risk of dropping out can help institutions understand student retention patterns and provide appropriate academic support.
+Student dropout is a significant challenge for higher education institutions. Identifying students who may be at risk of dropping out can help institutions understand student retention patterns and provide appropriate academic support.
 
-The objective of this project is to develop a machine learning classification system that predicts whether a student will eventually graduate or drop out based on admission-time information.
+The objective of this project is to develop a machine learning classification system that predicts whether a student will eventually graduate or drop out based on information available at the time of admission.
 
-**Project details**
-
-| Item                        | Description                      |
-| --------------------------- | -------------------------------- |
-| Domain                      | Education                        |
-| Problem type                | Supervised Binary Classification |
-| Programming language        | Python                           |
-| Final algorithm             | Logistic Regression              |
-| Number of selected features | 12                               |
-| Experiment tracking         | MLflow                           |
-| Application                 | Streamlit                        |
-| Containerization            | Docker                           |
+| Project Detail       | Description                      |
+| -------------------- | -------------------------------- |
+| Domain               | Education                        |
+| Problem Type         | Supervised Binary Classification |
+| Programming Language | Python                           |
+| Final Algorithm      | Logistic Regression              |
+| Selected Features    | 12                               |
+| Experiment Tracking  | MLflow                           |
+| Web Application      | Streamlit                        |
+| Containerization     | Docker                           |
+| Deployment           | Streamlit Community Cloud        |
 
 **Prediction classes:**
 
@@ -38,7 +43,7 @@ This project uses the **Predict Students' Dropout and Academic Success** dataset
 
 **Dataset source:** [UCI Machine Learning Repository – Predict Students' Dropout and Academic Success](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success)
 
-### Dataset overview
+### Dataset Overview
 
 | Description              |  Value |
 | ------------------------ | -----: |
@@ -49,7 +54,7 @@ This project uses the **Predict Students' Dropout and Academic Success** dataset
 | Missing values           |      0 |
 | Duplicate records        |      0 |
 
-### Original target distribution
+### Original Target Distribution
 
 | Student Outcome | Number of Students | Percentage |
 | --------------- | -----------------: | ---------: |
@@ -60,7 +65,7 @@ This project uses the **Predict Students' Dropout and Academic Success** dataset
 
 For binary classification, the `Enrolled` category was excluded.
 
-The final modelling dataset contained **3,630 students**:
+The final modelling dataset contained **3,630 student records**:
 
 - Graduate: 2,209
 - Dropout: 1,421
@@ -72,22 +77,31 @@ The target variable was encoded as:
 
 ## 3. Exploratory Data Analysis (EDA)
 
-Exploratory data analysis was performed to understand the dataset, investigate relationships between features, identify potential redundancy, and examine patterns associated with student outcomes.
+Exploratory Data Analysis was performed to understand the structure, quality, distributions, and relationships within the dataset.
 
-### Data quality analysis
+The analysis focused on identifying patterns associated with student outcomes, investigating relationships between predictors, detecting potential redundancy, and supporting feature selection.
 
-The dataset was examined for:
+### 3.1 Data Understanding and Quality Checks
 
-- Missing values.
-- Duplicate records.
+The initial dataset was examined through:
+
+- Dataset dimensions and data types.
+- First and last records.
+- Missing-value analysis.
+- Duplicate-record detection.
+- Unique categorical values.
 - Feature distributions.
-- Categorical value frequencies.
 - Target class distribution.
-- Unusual or inconsistently interpreted category codes.
 
-Categorical codes, including application modes, courses, and parental occupations, were investigated and mapped to readable descriptions for interpretation.
+The original dataset contained no missing values or duplicate records.
 
-### Categorical feature analysis
+Categorical variables, including application modes, courses, and parental occupations, were also investigated to understand their encoded values. Relevant category codes were mapped to readable descriptions to improve interpretation.
+
+The original target variable contained three outcomes: Graduate, Dropout, and Enrolled.
+
+Since this project focused on distinguishing graduates from dropouts, the Enrolled category was excluded, leaving 3,630 records for binary classification.
+
+### 3.2 Categorical Feature Analysis
 
 Categorical variables were investigated using:
 
@@ -95,7 +109,11 @@ Categorical variables were investigated using:
 - Cramér's V association measure.
 - Dropout and graduation rate comparisons.
 
-Some of the strongest associations with student outcome were:
+The Chi-square test was used to investigate whether categorical predictors were statistically associated with student outcomes.
+
+Cramér's V was used to measure the strength of these associations. Its value ranges from 0 to 1, with higher values indicating stronger associations.
+
+Some of the strongest categorical associations with student outcome were:
 
 | Feature                 | Cramér's V |
 | ----------------------- | ---------: |
@@ -103,10 +121,12 @@ Some of the strongest associations with student outcome were:
 | Course                  |     0.3430 |
 | Application mode        |     0.3215 |
 | Scholarship holder      |     0.3120 |
+| Debtor                  |     0.2658 |
+| Gender                  |     0.2508 |
 
-Cramér's V was used to understand the strength of association between categorical variables, while p-values were used to assess statistical evidence of association.
+These findings highlighted the relevance of financial, academic, and demographic characteristics when investigating differences between graduates and dropouts.
 
-### Numerical feature analysis
+### 3.3 Numerical Feature Analysis
 
 Numerical variables were investigated using:
 
@@ -116,52 +136,136 @@ Numerical variables were investigated using:
 - Rank-biserial correlation.
 - Spearman correlation analysis.
 
-Age at enrollment showed the strongest numerical difference between graduates and dropouts among the investigated numerical features, with a rank-biserial correlation of approximately 0.368.
+The Mann–Whitney U test was used to compare numerical feature distributions between graduates and dropouts without assuming normally distributed data.
 
-Previous qualification grade and admission grade had a Spearman correlation of approximately 0.58.
+Rank-biserial correlation was used to understand the magnitude and direction of differences between the two groups.
 
-### Semester performance analysis
+Some of the results included:
 
-First- and second-semester academic performance was also explored to understand differences between student outcomes.
+| Feature                      | Rank-biserial Correlation |
+| ---------------------------- | ------------------------: |
+| Age at enrollment            |                     0.368 |
+| Admission grade              |                    -0.155 |
+| Previous qualification grade |                    -0.137 |
+| GDP                          |                    -0.073 |
+
+Age at enrollment showed the strongest numerical difference between graduates and dropouts among the investigated numerical features.
+
+These results helped identify numerical variables that showed meaningful differences between the two student outcome groups.
+
+### 3.4 Correlation and Redundancy Analysis
+
+Correlation and association analysis was performed to investigate relationships between predictors and identify potentially redundant variables.
+
+**Numerical correlation analysis**
+
+Pearson and Spearman correlation were used to examine relationships between numerical variables.
+
+The Spearman correlation between previous qualification grade and admission grade was approximately 0.58, indicating a moderate positive relationship.
+
+An absolute correlation threshold of 0.70 was used during numerical redundancy screening. No numerical feature pair exceeded this threshold, so neither grade feature was removed based on this analysis.
+
+**Categorical redundancy analysis**
+
+Cramér's V was used to investigate relationships between categorical predictors.
+
+Two perfectly associated feature pairs were identified:
+
+- Course and Daytime/evening attendance.
+- Nacionality and International.
+
+Both pairs had a Cramér's V value of 1.00.
+
+As a result:
+
+- `Daytime/evening attendance` was removed because Course already represented the same information in the dataset.
+- `Nacionality` was removed while `International` was retained.
+
+This reduced the initial 24 admission-time predictors to 22.
+
+### 3.5 Semester Performance Analysis
+
+First- and second-semester academic performance was investigated to understand differences between Graduate, Dropout, and Enrolled students.
 
 The analysis included:
 
+- Curricular units enrolled.
+- Curricular units approved.
 - Semester approval rates.
-- Zero-approved-unit patterns.
-- Relationships between semester performance and student outcomes.
-- Kruskal–Wallis tests and effect-size analysis.
+- Students with zero approved curricular units.
+- Relationships between first- and second-semester performance.
+
+Semester approval rate was calculated as:
+
+\[
+\text{Approval Rate} =
+\frac{\text{Approved Units}}{\text{Enrolled Units}}
+\times 100
+\]
+
+Some important findings included:
+
+| Finding                                         | Result |
+| ----------------------------------------------- | -----: |
+| Dropouts with zero approved units in semester 1 | 36.68% |
+| Dropouts with zero approved units in semester 2 | 48.36% |
+| Graduates with full approval in semester 1      | 65.37% |
+| Graduates with full approval in semester 2      | 64.25% |
+
+The Kruskal–Wallis test was used to compare semester approval-rate distributions across the three student outcome groups.
+
+| Semester        | H-statistic | Epsilon-squared |
+| --------------- | ----------: | --------------: |
+| First semester  |   1941.0841 |          0.4572 |
+| Second semester |   2324.5156 |          0.5476 |
+
+The results indicated substantial differences in academic performance distributions between the student outcome groups.
 
 Semester performance variables were used for exploratory analysis but excluded from the final admission-time prediction model to avoid target leakage.
 
+### 3.6 EDA Summary
+
+The EDA revealed several important patterns:
+
+- Tuition payment status, course, application mode, and scholarship status showed relatively strong categorical associations with student outcomes.
+- Age at enrollment showed the strongest numerical difference between graduates and dropouts among the investigated numerical features.
+- Some categorical predictors contained redundant information.
+- First- and second-semester academic performance differed substantially across student outcome groups.
+- Semester performance variables were unsuitable for an admission-time prediction model because they become available only after enrollment.
+
+The findings informed the subsequent feature selection and model development stages.
+
 ## 4. Feature Selection
 
-Feature selection was performed to reduce the number of predictors while maintaining model performance.
+Feature selection was performed to reduce the number of admission-time predictors while maintaining model performance.
 
-The initial admission-time feature set contained **24 features**.
+The initial feature set contained **24 admission-time features**.
 
-### Feature reduction: 24 → 22
+### Feature Reduction: 24 → 22
 
 Redundancy analysis identified two features for removal:
 
-- `Daytime/evening attendance`: perfectly associated with `Course` in the dataset.
-- `Nacionality`: perfectly associated with `International`, while having a very weak association with the target.
+1. `Daytime/evening attendance`: perfectly associated with Course.
+2. `Nacionality`: perfectly associated with International.
 
-### Feature reduction: 22 → 12
+This reduced the predictor set from 24 to 22 features.
 
-The remaining features were investigated through:
+### Feature Reduction: 22 → 12
+
+The remaining predictors were investigated through:
 
 - Chi-square tests and Cramér's V for categorical associations.
 - Mann–Whitney U tests and rank-biserial correlation for numerical feature differences.
 - Numerical correlation analysis.
 - Mutual Information screening.
 - Logistic Regression permutation importance.
-- Comparison of model performance using 22 and 12 features.
+- Model-performance comparison using the 22-feature and 12-feature sets.
 
-The reduced model maintained comparable validation performance, with slightly better ROC-AUC and PR-AUC in the recorded comparison.
+The reduced 12-feature model maintained comparable validation performance, with slightly better ROC-AUC and PR-AUC in the recorded comparison.
 
-Therefore, the smaller 12-feature model was selected as the final model.
+Therefore, the smaller feature set was selected as the final model input.
 
-### Final selected features
+### Final Selected Features
 
 1. Tuition fees up to date
 2. Course
@@ -180,7 +284,7 @@ Therefore, the smaller 12-feature model was selected as the final model.
 
 Multiple classification approaches were explored to establish baselines and compare predictive performance.
 
-### Models investigated
+### Models Investigated
 
 - Dummy Classifier
 - Business Rule baseline
@@ -189,7 +293,7 @@ Multiple classification approaches were explored to establish baselines and comp
 - Tuned Logistic Regression
 - Tuned Random Forest
 
-### Final model
+### Final Model
 
 The final model is a **Logistic Regression pipeline**.
 
@@ -199,7 +303,7 @@ The preprocessing pipeline includes:
 - StandardScaler for numerical features.
 - Logistic Regression for classification.
 
-### Training and testing split
+### Training and Testing Split
 
 A stratified 80/20 train-test split was used with `random_state=42`.
 
@@ -215,7 +319,7 @@ A decision threshold of **0.40** was selected to improve dropout detection compa
 
 The final model was evaluated using the held-out test dataset.
 
-### Test performance
+### Test Performance
 
 | Metric            | Result |
 | ----------------- | -----: |
@@ -226,7 +330,7 @@ The final model was evaluated using the held-out test dataset.
 | ROC-AUC           | 0.8539 |
 | PR-AUC            | 0.8228 |
 
-### Confusion matrix
+### Confusion Matrix
 
 | Actual / Predicted | Graduate | Dropout |
 | ------------------ | -------: | ------: |
@@ -246,7 +350,7 @@ The experiment tracking process included:
 - Model configurations.
 - Hyperparameters.
 - Evaluation metrics.
-- Baseline and model comparisons.
+- Baseline comparisons.
 - Tuned model experiments.
 
 The project uses a local SQLite-backed MLflow tracking database.
@@ -257,38 +361,47 @@ To launch the MLflow interface when the local tracking database is available:
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
-Open the tracking interface at:
+Open the interface at:
 
 `http://127.0.0.1:5000`
 
-## 8. Streamlit Application
+## 8. Streamlit Web Application
 
-A Streamlit application was developed to make the trained model accessible through a user-friendly interface.
+A Streamlit application was developed to make the trained model accessible through a user-friendly web interface.
 
-The application allows users to:
+### Application Features
 
-- Enter student admission information.
+- Enter student demographic and academic information.
 - Select categorical information using readable labels.
 - Enter numerical student information.
-- Generate a predicted academic outcome.
+- Generate a predicted student outcome.
 - View estimated dropout probability.
-- View estimated graduate probability.
-- Compare outcome probabilities using a bar chart.
-- Review the submitted student information.
+- View estimated graduation probability.
+- Compare prediction probabilities through a visualization.
 
-The application loads the saved 12-feature Logistic Regression model and its configuration.
+The application loads the saved 12-feature Logistic Regression model and its configuration to generate predictions.
+
+### Live Deployment
+
+The application is deployed using **Streamlit Community Cloud**.
+
+<https://mubhin77-student-dropout-prediction-app-cmppbg.streamlit.app/>
+
+**[🚀 Open the Student Dropout Prediction Application](https://mubhin77-student-dropout-prediction-app-cmppbg.streamlit.app/)**
+
+The deployed application allows users to interact with the trained model directly through a web browser without needing to install the project locally.
 
 ## 9. Docker Deployment
 
 Docker was used to containerize the Streamlit application and provide a consistent execution environment.
 
-### Build the Docker image
+### Build the Docker Image
 
 ```bash
 docker build -t student-dropout-prediction .
 ```
 
-### Run the container
+### Run the Container
 
 ```bash
 docker run -d \
@@ -297,11 +410,11 @@ docker run -d \
   student-dropout-prediction
 ```
 
-### Access the application
+### Access the Application
 
 `http://localhost:8501`
 
-### View container logs
+### View Container Logs
 
 ```bash
 docker logs student-dropout-app
@@ -344,8 +457,6 @@ student-dropout-prediction/
 └── README.md
 ```
 
-**Note:** The raw dataset and local MLflow database are excluded from Git tracking. The dataset must be downloaded from the UCI source and placed in `data/raw/`. The trained model and its configuration must be available in `models/` for the deployed application to load.
-
 ## 11. Running the Project Locally
 
 ### Prerequisites
@@ -354,7 +465,7 @@ student-dropout-prediction/
 - Git
 - Docker (optional)
 
-### Clone the repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/Mubhin77/student-dropout-prediction.git
@@ -366,7 +477,7 @@ Move into the project directory:
 cd student-dropout-prediction
 ```
 
-### Create a virtual environment
+### Create a Virtual Environment
 
 ```bash
 python -m venv .venv
@@ -378,13 +489,13 @@ Activate it on macOS/Linux:
 source .venv/bin/activate
 ```
 
-### Install dependencies
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Prepare the dataset
+### Prepare the Dataset
 
 Download the dataset from the UCI Machine Learning Repository and place the original CSV file at:
 
@@ -392,7 +503,7 @@ Download the dataset from the UCI Machine Learning Repository and place the orig
 data/raw/data.csv
 ```
 
-### Run the Streamlit application
+### Run the Streamlit Application
 
 ```bash
 streamlit run app.py
@@ -402,28 +513,29 @@ The application will be available at:
 
 `http://localhost:8501`
 
-## 12. Monitoring and Future Improvements
+## 12. Monitoring, Limitations and Future Improvements
 
 A model monitoring plan is documented in `monitoring_plan.md`.
 
-The proposed monitoring activities include:
+### Proposed Monitoring Activities
 
-- Monitoring the number and distribution of predictions.
-- Monitoring changes in input feature distributions.
-- Evaluating model performance when actual student outcomes become available.
-- Reviewing performance across student groups.
-- Establishing model retraining procedures.
-- Monitoring application availability and input data quality.
+- Monitor the number and distribution of predictions.
+- Monitor changes in input feature distributions.
+- Evaluate model performance when actual student outcomes become available.
+- Review performance across student groups.
+- Establish model retraining procedures.
+- Monitor application availability and input data quality.
 
-### Current limitations
+### Limitations
 
 - The model is trained on a specific historical higher education dataset.
 - Performance may differ when applied to other institutions or student populations.
 - The model identifies statistical patterns and does not establish the causes of student dropout.
+- Excluding currently enrolled students means the model distinguishes graduates from dropouts rather than predicting all three original outcomes.
 - The current deployment demonstrates prediction functionality but does not implement automated production monitoring or automatic retraining.
-- The model has not been validated as a live early-warning system.
+- The model has not been validated as a live early-warning system using prospective student data.
 
-### Future improvements
+### Future Improvements
 
 - Evaluate the model using data from additional institutions.
 - Investigate fairness and performance across student groups.
@@ -436,13 +548,15 @@ The proposed monitoring activities include:
 
 This project demonstrates an end-to-end machine learning workflow for predicting student dropout in higher education.
 
-Starting with data exploration and statistical analysis, the project investigated feature relationships and redundancy, reduced the initial 24 admission-time features to 12 selected predictors, and developed a Logistic Regression classification model.
+Starting with data exploration and statistical analysis, the project investigated feature relationships and redundancy, reduced the initial 24 admission-time predictors to 12 selected features, and developed a Logistic Regression classification model.
 
 The final model achieved a test ROC-AUC of **0.8539** and dropout recall of **74.65%**.
 
 MLflow was used for experiment tracking, while Streamlit and Docker were used to make the trained model accessible through a web application.
 
-The system is intended as a demonstration of machine learning for educational decision support. Its predictions should be interpreted as estimates and should not replace institutional review or individual student assessment.
+The deployed system demonstrates the potential of machine learning as a decision-support tool for understanding student dropout risk and supporting student retention initiatives.
+
+Predictions should be interpreted as estimates and should not replace institutional review or individual student assessment.
 
 ---
 
@@ -457,11 +571,16 @@ The system is intended as a demonstration of machine learning for educational de
 - MLflow
 - Streamlit
 - Docker
-- Git and GitHub
+- Git
+- GitHub
 
 ## Project Repository
 
 [GitHub – Student Dropout Prediction](https://github.com/Mubhin77/student-dropout-prediction)
+
+## Live Application
+
+[Student Dropout Prediction – Streamlit](https://mubhin77-student-dropout-prediction-app-cmppbg.streamlit.app/)
 
 ## Dataset Source
 
