@@ -438,6 +438,14 @@ student-dropout-prediction/
 │   └── model_metadata.json
 │
 ├── notebooks/
+|   ├── mlruns
+|   |   └── model_metadata.json
+|   |   └── student_dropout_model.joblib
+|   ├── reports
+|   |   └── model_comparison.csv
+|   |   └── threshold_comparison.csv
+|   |   └── validation_errors.csv
+│   ├── final_eda.ipynb
 │   ├── eda.ipynb
 │   ├── final_eda.ipynb
 │   ├── baselines_modelling.ipynb
@@ -446,6 +454,11 @@ student-dropout-prediction/
 │
 ├── src/
 │   └── config.py
+│   └── data.py
+│   └── evaluate.py
+│   └── features.py
+│   └── predict.py
+│   └── train.py
 │
 ├── Dockerfile
 ├── .dockerignore
